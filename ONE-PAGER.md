@@ -22,11 +22,11 @@ It speaks English, Hindi and Hinglish. It runs on Bolna with Sarvam speech, gpt-
 
 | Measure | Result |
 |---|---|
-| Pack tests | 13 of 14 passed. Test 14 (slow tool) was only partly tested, because no tool was slow |
+| Pack tests | 13 of 14 passed. Test 14 (slow tool) is only partly confirmed, because no single run shows both the waiting line and the apology |
 | Reply delay on phone calls | Median 0.78 s, slowest 2.09 s, over 19 replies in 4 calls. Leaves out the wait to detect that the caller has stopped speaking |
 | Cost | $0.12 (₹11.1) for each of 2 full phone calls, 1.6 minutes on average |
 
-**Still open:** when a passenger needs a person, Kabir now says a team member will connect soon and ends the call. This replaced a live transfer that did not connect. Nothing notifies a human team yet. In one Hindi call the agent rebooked before a clear "yes". After a prompt change, a Hinglish call booked only after the "yes", but gave the result in English. The language fix has passed in chat only.
+**Still open:** when a passenger needs a person, Kabir now says a team member will connect soon and ends the call. This replaced a live transfer that did not connect. Nothing notifies a human team yet. In one Hindi call the agent rebooked before a clear "yes". After a prompt change, two Hinglish calls booked only after the "yes". Short waiting lines are still in English during Hindi calls.
 
 ## Business case (estimates)
 
