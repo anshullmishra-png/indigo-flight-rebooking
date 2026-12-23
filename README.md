@@ -1,13 +1,25 @@
 # IndiGo flight rebooking voice agent
 
+## Start here
+
+| What | Link |
+|---|---|
+| **Call the agent** from your browser | https://anshullmishra-png.github.io/indigo-flight-rebooking/ |
+| **One-pager** | [ONE-PAGER.md](ONE-PAGER.md) |
+| **Prompt** | [prompt.md](prompt.md) and [welcome-message.txt](welcome-message.txt) |
+| **Tool JSON** | [tools](tools) (four files, keys removed) |
+| **Test log** | [test-log.csv](test-log.csv), or the [workbook](eval-and-test-log.xlsx) |
+| **Eval set** | [evals.md](evals.md) |
+| **Call recording** | [One English rebooking by phone](https://drive.google.com/file/d/19_0FaM4y6mriJ3h5xIoHLYSsOJCt10x7/view) |
+| **Pitch deck** | [Google Slides](https://docs.google.com/presentation/d/1jGNHR-OP2wcIuQ6EbP_srTBHGRBG3CsfUEn0A3W26v8/edit) |
+
+Bolna agent ID: `ec64696e-8395-4d25-ac32-c4ddf6259e3d`
+
+## What it does
+
 An outbound voice agent, built on Bolna, that calls a passenger whose flight is cancelled. It verifies the booking, explains the cancellation, offers flights with free seats, then rebooks one flight or raises a refund.
 
 This is a case study for Mesa School. The API and data are mock. It is not affiliated with or endorsed by IndiGo.
-
-- Bolna agent ID: `ec64696e-8395-4d25-ac32-c4ddf6259e3d`
-- Demo, call from your browser: https://anshullmishra-png.github.io/indigo-flight-rebooking/
-- Call recording, one English rebooking: https://drive.google.com/file/d/19_0FaM4y6mriJ3h5xIoHLYSsOJCt10x7/view
-- Pitch deck: https://docs.google.com/presentation/d/1jGNHR-OP2wcIuQ6EbP_srTBHGRBG3CsfUEn0A3W26v8/edit
 
 ## Architecture
 
@@ -84,7 +96,7 @@ flowchart TD
 
 As of 12:35 PM IST on 23 December 2026:
 
-- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, 1 fails (test 3) and 1 is not confirmed (test 11). Tests 13, 14, X1 and X3 were not run.
+- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, 1 fails (test 3) and 1 is not confirmed (test 11). That includes 10 of the 14 tests in the exam pack. Tests 13, 14, X1 and X3 were not run.
 - **Transfer:** two phone attempts were cut off. After the silence limit in Bolna was raised from 15 to 30 seconds, the transfer was placed, but the destination was busy. A live handoff to a person is not confirmed.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
 - **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
@@ -108,5 +120,6 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 | `tools/` | Tool definitions, with the key removed |
 | `evals.md`, `eval-and-test-log.xlsx` | Test cases, and a workbook for results and latency |
 | `test-log.csv` | Test results |
+| `ONE-PAGER.md` | Problem, results, business case, risks and pilot on one page |
 | `index.html` | The demo page with the web call button |
 | `architecture.mmd`, `call-flow.mmd` | Diagram sources |
