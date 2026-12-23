@@ -1,0 +1,20 @@
+flowchart LR
+  Caller([Passenger])
+  subgraph Bolna["Bolna voice agent"]
+    STT["Speech to text<br/>Sarvam saaras v4"]
+    LLM["LLM with prompt and rules<br/>OpenAI gpt-5.4-mini"]
+    TTS["Text to speech<br/>Sarvam bulbul v3"]
+    STT --> LLM --> TTS
+  end
+  subgraph Mesa["Mesa airline API"]
+    READ["Read<br/>get_booking<br/>get_alternative_flights"]
+    WRITE["Change, only after a clear yes<br/>rebook_flight or refund_booking"]
+  end
+  HUMAN([Human support])
+  HIST["Bolna Call History<br/>latency, cost, transcript"]
+  Caller -->|speech| STT
+  TTS -->|speech| Caller
+  LLM <-->|GET and JSON| READ
+  LLM <-->|POST and JSON| WRITE
+  LLM -->|Transfer Call| HUMAN
+  Bolna -.-> HIST

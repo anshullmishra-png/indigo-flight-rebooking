@@ -1,0 +1,17 @@
+flowchart TD
+  A[Say who we are and why we call] --> B[Ask PNR and last name]
+  B --> C{get_booking}
+  C -->|First no match| B
+  C -->|Second no match| H([Transfer to a human])
+  C -->|Verified| D[Explain the cancellation]
+  D --> E[get_alternative_flights<br/>Offer only flights with free seats]
+  E -->|Picks one| F{Clear yes to that flight?}
+  F -->|No or vague| E
+  F -->|Yes| G[rebook_flight]
+  G -->|Option full| E
+  G -->|Success| I[Read back flight, time and seat]
+  E -->|Declines all| J{Clear yes to a refund?}
+  J -->|Yes| K[refund_booking]
+  J -->|No| H
+  K --> L[Read back amount and refund number]
+  E -.->|Asks for a person, or a tool fails| H
