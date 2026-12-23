@@ -95,9 +95,9 @@ flowchart TD
 
 ## Results
 
-As of 12:35 PM IST on 23 December 2026:
+As of 1:10 PM IST on 23 December 2026:
 
-- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass. Tests 3 and 11 did not pass with the old live transfer, and have not been rerun with the new handoff. That includes 10 of the 14 tests in the exam pack. Tests 13, 14, X1 and X3 were not run.
+- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, including 10 of the 14 tests in the exam pack. Tests 3 and 11 did not pass with the old live transfer, and have not been rerun with the new handoff. Tests 13, 14, X1 and X3 were not run.
 - **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version has not been tested on a voice call yet.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
 - **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
