@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flight rebooking voice agent demo</title>
   <style>
-    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem 14rem; font: 1rem/1.6 system-ui, sans-serif; color: #1c2430; background: #fff; }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #1c2430; background: #fff; }
     h1 { font-size: 1.75rem; line-height: 1.25; }
     h2 { font-size: 1.2rem; margin-top: 2rem; }
+    bolna-widget { display: block; margin: 1.5rem 0; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid #d5dbe3; text-align: left; vertical-align: top; }
     td:first-child { white-space: nowrap; }
@@ -22,8 +23,12 @@
   <ol>
     <li>Start the call with the call button on this page.</li>
     <li>Allow the microphone when your browser asks.</li>
-    <li>Give the PNR and last name of one of these test bookings.</li>
+    <li>Give the PNR and last name of one of the test bookings below.</li>
   </ol>
+
+  <bolna-widget agent-id="ec64696e-8395-4d25-ac32-c4ddf6259e3d" public-key="pk_2c76e6408465c09b87af47c196f2c5cc" variant="card" heading="Talk to Kabir" subheading="English, Hindi or Hinglish"></bolna-widget>
+
+  <h2>Test bookings</h2>
   <table>
     <thead><tr><th>PNR</th><th>Last name</th><th>What to try</th></tr></thead>
     <tbody>
@@ -36,7 +41,6 @@
 
   <footer>A student case study for Mesa School. The bookings are made up and no real flight is changed. Not affiliated with or endorsed by IndiGo.</footer>
 
-  <bolna-widget agent-id="ec64696e-8395-4d25-ac32-c4ddf6259e3d" public-key="pk_2c76e6408465c09b87af47c196f2c5cc" variant="card"></bolna-widget>
   <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
