@@ -6,6 +6,7 @@ This is a case study for Mesa School. The API and data are mock. It is not affil
 
 - Bolna agent ID: `ec64696e-8395-4d25-ac32-c4ddf6259e3d`
 - Demo, call from your browser: https://anshullmishra-png.github.io/indigo-flight-rebooking/
+- Call recording, one English rebooking: https://drive.google.com/file/d/19_0FaM4y6mriJ3h5xIoHLYSsOJCt10x7/view
 - Pitch deck: https://docs.google.com/presentation/d/1jGNHR-OP2wcIuQ6EbP_srTBHGRBG3CsfUEn0A3W26v8/edit
 
 ## Architecture
