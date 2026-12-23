@@ -4,9 +4,9 @@ An outbound voice agent, built on Bolna, that calls a passenger whose flight is 
 
 This is a case study for Mesa School. The API and data are mock. It is not affiliated with or endorsed by IndiGo.
 
-- Bolna agent ID: _add_
-- Web call link: _add_
-- Pitch deck: _add_
+- Bolna agent ID: `ec64696e-8395-4d25-ac32-c4ddf6259e3d`
+- Demo, call from your browser: https://anshullmishra-png.github.io/indigo-flight-rebooking/
+- Pitch deck: https://docs.google.com/presentation/d/1jGNHR-OP2wcIuQ6EbP_srTBHGRBG3CsfUEn0A3W26v8/edit
 
 ## Architecture
 
@@ -81,7 +81,12 @@ flowchart TD
 
 ## Results
 
-_To fill in from real calls: tests passed, median and worst latency, cost per call._
+As of 12:35 PM IST on 23 December 2026:
+
+- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, 1 fails (test 3) and 1 is not confirmed (test 11). Tests 13, 14, X1 and X3 were not run.
+- **Transfer:** two phone attempts were cut off. After the silence limit in Bolna was raised from 15 to 30 seconds, the transfer was placed, but the destination was busy. A live handoff to a person is not confirmed.
+- **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
+- **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
 
 The tests are in `evals.md` and the results are in `test-log.csv`.
 
@@ -91,7 +96,8 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 - It cannot undo a rebooking or refund. It offers a person instead.
 - It speaks English, Hindi and Hinglish only.
 - It does not answer compensation or policy questions.
-- _Add anything that still fails in testing._
+- The transfer is placed, but a live handoff to a person is not confirmed, because the destination was busy. Bolna web calls do not support transfer, so it needs a phone call.
+- In one Hindi web call, the agent rebooked before the caller said yes to the named flight. The prompt was changed. An English phone call then passed, but a Hindi rebooking has not been retested.
 
 ## Files
 
@@ -101,4 +107,5 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 | `tools/` | Tool definitions, with the key removed |
 | `evals.md`, `eval-and-test-log.xlsx` | Test cases, and a workbook for results and latency |
 | `test-log.csv` | Test results |
+| `index.html` | The demo page with the web call button |
 | `architecture.mmd`, `call-flow.mmd` | Diagram sources |
