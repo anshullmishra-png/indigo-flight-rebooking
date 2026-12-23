@@ -95,9 +95,9 @@ flowchart TD
 
 ## Results
 
-As of 1:35 PM IST on 23 December 2026:
+As of 1:40 PM IST on 23 December 2026:
 
-- **Tests:** 15 of the 18 test cases have passed, including 13 of the 14 tests in the exam pack. Test 14 (slow tool) is only partly confirmed: the waiting line was heard on voice calls with fast tools, and the apology after a 10-second timeout was seen in chat, but no single run shows both. Tests 3 and 11 failed with the old live transfer and passed after the handoff was changed. Failed runs are kept in the log. Test 13 used a wrong URL on a copy of the agent, not a wrong key. Tests X1 and X3 were not run.
+- **Tests:** all 14 tests in the exam pack pass on their latest run, plus 2 of the 4 extra tests. Tests 13 and 14 were run on a copy of the agent with a deliberately broken lookup, not on the live agent. Tests 3 and 11 failed with the old live transfer and passed after the handoff was changed. Failed runs are kept in the log. Test 13 used a wrong URL, not a wrong key. Tests X1 and X3 were not run.
 - **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version passed tests 3 and 11 on web calls and in chat.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
 - **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
@@ -115,7 +115,8 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 - In one Hindi web call, the agent rebooked before the caller said yes to the named flight. The prompt was changed, and in two later Hinglish web calls it booked only after a clear yes.
 - Bolna can switch language when it mishears the caller. In one Hinglish call it gave the booking result in English. After a fix, the next Hinglish voice call gave it in Hindi.
 - The short waiting lines before each tool are always in English, even in a Hindi call.
-- After a tool failure, the agent offered a team member but did not end the chat by itself.
+- When a tool never answers, the caller hears about 13 seconds of silence between the waiting line and the apology.
+- After a tool failure in chat, the agent offered a team member but did not end the chat by itself. On a voice call it did end the call.
 
 ## Files
 

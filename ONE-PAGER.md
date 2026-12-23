@@ -2,7 +2,7 @@
 
 Anshull Mishra, 23 December 2026. A student case study for Mesa School with mock data, not affiliated with IndiGo.
 
-**Kabir is an AI voice agent that calls passengers after a flight is cancelled. It checks the booking, offers new flights, and rebooks or refunds after a clear "yes". It passed 13 of the pack's 14 tests, replies in a median of 0.78 seconds, and costs about ₹11 for a 1.6-minute call.**
+**Kabir is an AI voice agent that calls passengers after a flight is cancelled. It checks the booking, offers new flights, and rebooks or refunds after a clear "yes". It passes all 14 of the pack's tests on their latest run, replies in a median of 0.78 seconds, and costs about ₹11 for a 1.6-minute call.**
 
 ## Problem
 
@@ -22,7 +22,7 @@ It speaks English, Hindi and Hinglish. It runs on Bolna with Sarvam speech, gpt-
 
 | Measure | Result |
 |---|---|
-| Pack tests | 13 of 14 passed. Test 14 (slow tool) is only partly confirmed, because no single run shows both the waiting line and the apology |
+| Pack tests | 14 of 14 pass on their latest run. Tests 13 and 14 were run on a copy of the agent with a deliberately broken lookup. Failed earlier runs are in the test log |
 | Reply delay on phone calls | Median 0.78 s, slowest 2.09 s, over 19 replies in 4 calls. Leaves out the wait to detect that the caller has stopped speaking |
 | Cost | $0.12 (₹11.1) for each of 2 full phone calls, 1.6 minutes on average |
 
@@ -38,7 +38,7 @@ At 21,000 calls a month, a call costs about ₹20 with the agent against ₹30 w
 |---|---|
 | Acts without a real "yes" | Told to repeat the flight, ask yes or no, and wait. "Maybe" gets the question again |
 | Tells a stranger about a booking | Shares nothing until PNR and last name match. After two misses, it says a team member will connect soon and ends the call |
-| A tool fails, or the agent invents something | Told to take facts only from the API, admit a failure and offer a person. The tool failure test passed in chat, on a copy of the agent |
+| A tool fails, or the agent invents something | Told to take facts only from the API, admit a failure and offer a person. Both failure tests passed, on a copy of the agent |
 
 ## Pilot
 
