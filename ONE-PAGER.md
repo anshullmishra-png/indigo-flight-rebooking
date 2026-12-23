@@ -1,5 +1,7 @@
 # One-pager: IndiGo flight rebooking voice agent
 
+**Files:** [Prompt](prompt.md) · [Tool JSON](tools/) · [Test log](test-log.csv) · [Eval set](evals.md) · [Call page](https://anshullmishra-png.github.io/indigo-flight-rebooking/) · [Recording](https://drive.google.com/file/d/19_0FaM4y6mriJ3h5xIoHLYSsOJCt10x7/view) · [Deck](https://docs.google.com/presentation/d/1jGNHR-OP2wcIuQ6EbP_srTBHGRBG3CsfUEn0A3W26v8/edit)
+
 Anshull Mishra, 23 December 2026. A student case study for Mesa School with mock data, not affiliated with IndiGo.
 
 **Kabir is an AI voice agent that calls passengers after a flight is cancelled. It checks the booking, offers new flights, and rebooks or refunds after a clear "yes". It passes all 14 of the pack's tests on their latest run, replies in a median of 0.78 seconds, and costs about ₹11 for a 1.6-minute call.**
