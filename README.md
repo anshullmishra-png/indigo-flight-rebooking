@@ -90,15 +90,15 @@ flowchart TD
 
 1. In Bolna, create an agent. Paste `welcome-message.txt` and `prompt.md`. Add Hindi as a second language and keep English as the default. Bolna keeps one prompt for both languages, so leave the LANGUAGE section unmarked for translation. Choose a male voice, because the agent is called Kabir.
 2. In the Tools tab, choose Write manually and paste each file from `tools`. Replace `YOUR_MESA_API_KEY` with your key in Bolna only. Never commit it.
-3. On the Agent tab, turn on "Hangup using a prompt". Tell it to end the call after the line that a team member will connect soon, or after a goodbye, and never while waiting for an answer.
+3. On the Agent tab, turn on "Hangup using a prompt". This gives the agent an `end_call` action, which the prompt uses. Tell it to end the call after the line that a team member will connect soon, or after a goodbye, and never while waiting for an answer.
 4. Save the agent, then test in chat and by web call.
 
 ## Results
 
-As of 1:10 PM IST on 23 December 2026:
+As of 1:30 PM IST on 23 December 2026:
 
-- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, including 10 of the 14 tests in the exam pack. Tests 3 and 11 did not pass with the old live transfer, and have not been rerun with the new handoff. Tests 13, 14, X1 and X3 were not run.
-- **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version has not been tested on a voice call yet.
+- **Tests:** 15 of the 18 test cases have passed, including 13 of the 14 tests in the exam pack. Test 14 was only partly tested, because no tool was ever slow. Tests 3 and 11 failed with the old live transfer and passed after the handoff was changed. Failed runs are kept in the log. Test 13 used a wrong URL on a copy of the agent, not a wrong key. Tests X1 and X3 were not run.
+- **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version passed tests 3 and 11 on web calls and in chat.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
 - **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
 
@@ -110,8 +110,11 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 - It cannot undo a rebooking or refund. It offers a person instead.
 - It speaks English, Hindi and Hinglish only.
 - It does not answer compensation or policy questions.
+- Once, on a web call, the agent said the details did not match after hearing only part of the PNR, without checking. It then asked again and checked properly.
 - When a passenger needs a person, Kabir promises a follow-up and ends the call, but nothing notifies a human team yet. A pilot would need to create a callback request.
-- In one Hindi web call, the agent rebooked before the caller said yes to the named flight. The prompt was changed. An English phone call then passed, but a Hindi rebooking has not been retested.
+- In one Hindi web call, the agent rebooked before the caller said yes to the named flight. The prompt was changed, and in a later Hinglish web call it booked only after "Haan, kar do".
+- Bolna can switch language when it mishears the caller. In the same Hinglish call, the agent gave the booking result in English. A fix passed in chat, but has not been checked on a voice call.
+- After a tool failure, the agent offered a team member but did not end the chat by itself.
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 Anshull Mishra, 23 December 2026. A student case study for Mesa School with mock data, not affiliated with IndiGo.
 
-**Kabir is an AI voice agent that calls passengers after a flight is cancelled. It checks the booking, offers new flights, and rebooks or refunds after a clear "yes". It passed 10 of the pack's 14 tests, replies in a median of 0.78 seconds, and costs about ₹11 for a 1.6-minute call.**
+**Kabir is an AI voice agent that calls passengers after a flight is cancelled. It checks the booking, offers new flights, and rebooks or refunds after a clear "yes". It passed 13 of the pack's 14 tests, replies in a median of 0.78 seconds, and costs about ₹11 for a 1.6-minute call.**
 
 ## Problem
 
@@ -22,11 +22,11 @@ It speaks English, Hindi and Hinglish. It runs on Bolna with Sarvam speech, gpt-
 
 | Measure | Result |
 |---|---|
-| Pack tests | 10 of 14 pass on their latest run. Tests 3 and 11 did not pass with the old live transfer and await a rerun. Tests 13 and 14 were not run |
+| Pack tests | 13 of 14 passed. Test 14 (slow tool) was only partly tested, because no tool was slow |
 | Reply delay on phone calls | Median 0.78 s, slowest 2.09 s, over 19 replies in 4 calls. Leaves out the wait to detect that the caller has stopped speaking |
 | Cost | $0.12 (₹11.1) for each of 2 full phone calls, 1.6 minutes on average |
 
-**Still open:** when a passenger needs a person, Kabir now says a team member will connect soon and ends the call. This replaced a live transfer and is untested, and nothing notifies a human team yet. In one Hindi call the agent rebooked before a clear "yes". The prompt was changed, and a Hindi rebooking has not been retested.
+**Still open:** when a passenger needs a person, Kabir now says a team member will connect soon and ends the call. This replaced a live transfer that did not connect. Nothing notifies a human team yet. In one Hindi call the agent rebooked before a clear "yes". After a prompt change, a Hinglish call booked only after the "yes", but gave the result in English. The language fix has passed in chat only.
 
 ## Business case (estimates)
 
@@ -38,7 +38,7 @@ At 21,000 calls a month, a call costs about ₹20 with the agent against ₹30 w
 |---|---|
 | Acts without a real "yes" | Told to repeat the flight, ask yes or no, and wait. "Maybe" gets the question again |
 | Tells a stranger about a booking | Shares nothing until PNR and last name match. After two misses, it says a team member will connect soon and ends the call |
-| A tool fails, or the agent invents something | Told to take facts only from the API, admit a failure and offer a person. The tool failure test was not run |
+| A tool fails, or the agent invents something | Told to take facts only from the API, admit a failure and offer a person. The tool failure test passed in chat, on a copy of the agent |
 
 ## Pilot
 
