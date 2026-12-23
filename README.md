@@ -100,7 +100,7 @@ As of 1:40 PM IST on 23 December 2026:
 - **Tests:** all 14 tests in the exam pack pass on their latest run, plus 2 of the 4 extra tests. Tests 13 and 14 were run on a copy of the agent with a deliberately broken lookup, not on the live agent. Tests 3 and 11 failed with the old live transfer and passed after the handoff was changed. Failed runs are kept in the log. Test 13 used a wrong URL, not a wrong key. Tests X1 and X3 were not run.
 - **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version passed tests 3 and 11 on web calls and in chat.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
-- **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
+- **Cost on Bolna:** about ₹11.1 for each of the two completed phone calls (93 and 102 seconds), converted at ₹92.78 to the dollar.
 
 The tests are in `evals.md` and the results are in `test-log.csv`.
 
