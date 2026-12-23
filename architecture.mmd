@@ -10,11 +10,11 @@ flowchart LR
     READ["Read<br/>get_booking<br/>get_alternative_flights"]
     WRITE["Change, only after a clear yes<br/>rebook_flight or refund_booking"]
   end
-  HUMAN([Human support])
+  END([Says a team member will connect soon,<br/>then ends the call])
   HIST["Bolna Call History<br/>latency, cost, transcript"]
   Caller -->|speech| STT
   TTS -->|speech| Caller
   LLM <-->|GET and JSON| READ
   LLM <-->|POST and JSON| WRITE
-  LLM -->|Transfer Call| HUMAN
+  LLM -->|Passenger needs a person| END
   Bolna -.-> HIST

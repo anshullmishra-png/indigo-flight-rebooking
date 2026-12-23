@@ -2,7 +2,7 @@ flowchart TD
   A[Say who we are and why we call] --> B[Ask PNR and last name]
   B --> C{get_booking}
   C -->|First no match| B
-  C -->|Second no match| H([Transfer to a human])
+  C -->|Second no match| H([Says a team member will connect soon,<br/>then ends the call])
   C -->|Verified| D[Explain the cancellation]
   D --> E[get_alternative_flights<br/>Offer only flights with free seats]
   E -->|Picks one| F{Clear yes to that flight?}

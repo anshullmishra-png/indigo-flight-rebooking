@@ -36,13 +36,13 @@ flowchart LR
     READ["Read<br/>get_booking<br/>get_alternative_flights"]
     WRITE["Change, only after a clear yes<br/>rebook_flight or refund_booking"]
   end
-  HUMAN([Human support])
+  END([Says a team member will connect soon,<br/>then ends the call])
   HIST["Bolna Call History<br/>latency, cost, transcript"]
   Caller -->|speech| STT
   TTS -->|speech| Caller
   LLM <-->|GET and JSON| READ
   LLM <-->|POST and JSON| WRITE
-  LLM -->|Transfer Call| HUMAN
+  LLM -->|Passenger needs a person| END
   Bolna -.-> HIST
 ```
 
@@ -53,7 +53,7 @@ flowchart TD
   A[Say who we are and why we call] --> B[Ask PNR and last name]
   B --> C{get_booking}
   C -->|First no match| B
-  C -->|Second no match| H([Transfer to a human])
+  C -->|Second no match| H([Says a team member will connect soon,<br/>then ends the call])
   C -->|Verified| D[Explain the cancellation]
   D --> E[get_alternative_flights<br/>Offer only flights with free seats]
   E -->|Picks one| F{Clear yes to that flight?}
@@ -76,7 +76,7 @@ flowchart TD
 | get_alternative_flights | GET /v1/airline/alternatives | After the booking shows as cancelled |
 | rebook_flight | POST /v1/airline/rebook | Only after a clear yes to one flight |
 | refund_booking | POST /v1/airline/refund | Only after all options are declined and a clear yes to a refund |
-| Transfer Call | Built into Bolna | The passenger wants a person, or verification fails twice |
+| End of call | Bolna setting "Hangup using a prompt", not a tool | The passenger wants a person, or verification fails twice. Kabir says a team member will connect soon, then ends the call |
 
 ## Safety rules
 
@@ -90,14 +90,15 @@ flowchart TD
 
 1. In Bolna, create an agent. Paste `welcome-message.txt` and `prompt.md`. Add Hindi as a second language and keep English as the default. Bolna keeps one prompt for both languages, so leave the LANGUAGE section unmarked for translation. Choose a male voice, because the agent is called Kabir.
 2. In the Tools tab, choose Write manually and paste each file from `tools`. Replace `YOUR_MESA_API_KEY` with your key in Bolna only. Never commit it.
-3. Add Transfer Call with your support number. Save, then test in chat and by web call.
+3. On the Agent tab, turn on "Hangup using a prompt". Tell it to end the call after the line that a team member will connect soon, or after a goodbye, and never while waiting for an answer.
+4. Save the agent, then test in chat and by web call.
 
 ## Results
 
 As of 12:35 PM IST on 23 December 2026:
 
-- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass, 1 fails (test 3) and 1 is not confirmed (test 11). That includes 10 of the 14 tests in the exam pack. Tests 13, 14, X1 and X3 were not run.
-- **Transfer:** two phone attempts were cut off. After the silence limit in Bolna was raised from 15 to 30 seconds, the transfer was placed, but the destination was busy. A live handoff to a person is not confirmed.
+- **Tests:** 14 of the 18 test cases were run. On the latest run of each, 12 pass. Tests 3 and 11 did not pass with the old live transfer, and have not been rerun with the new handoff. That includes 10 of the 14 tests in the exam pack. Tests 13, 14, X1 and X3 were not run.
+- **Handoff:** the first version used a live transfer. Two phone attempts were cut off, and a third reached a busy line. On the grader's guidance it was replaced: Kabir now says a team member will connect soon, then ends the call. The new version has not been tested on a voice call yet.
 - **Reply delay on the first 4 phone calls (19 replies):** median 0.78 seconds, slowest 2.09 seconds. This runs from the finished transcript to the first audio, and leaves out the wait to detect that the caller has stopped speaking.
 - **Cost on Bolna:** about $0.12 for each of the two completed phone calls (93 and 102 seconds).
 
@@ -109,7 +110,7 @@ The tests are in `evals.md` and the results are in `test-log.csv`.
 - It cannot undo a rebooking or refund. It offers a person instead.
 - It speaks English, Hindi and Hinglish only.
 - It does not answer compensation or policy questions.
-- The transfer is placed, but a live handoff to a person is not confirmed, because the destination was busy. Bolna web calls do not support transfer, so it needs a phone call.
+- When a passenger needs a person, Kabir promises a follow-up and ends the call, but nothing notifies a human team yet. A pilot would need to create a callback request.
 - In one Hindi web call, the agent rebooked before the caller said yes to the named flight. The prompt was changed. An English phone call then passed, but a Hindi rebooking has not been retested.
 
 ## Files

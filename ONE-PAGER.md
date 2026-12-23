@@ -22,11 +22,11 @@ It speaks English, Hindi and Hinglish. It runs on Bolna with Sarvam speech, gpt-
 
 | Measure | Result |
 |---|---|
-| Pack tests | 10 of 14 pass on their latest run. Test 3 failed, test 11 is not confirmed, and tests 13 and 14 were not run |
+| Pack tests | 10 of 14 pass on their latest run. Tests 3 and 11 did not pass with the old live transfer and await a rerun. Tests 13 and 14 were not run |
 | Reply delay on phone calls | Median 0.78 s, slowest 2.09 s, over 19 replies in 4 calls. Leaves out the wait to detect that the caller has stopped speaking |
 | Cost | $0.12 (₹11.1) for each of 2 full phone calls, 1.6 minutes on average |
 
-**Still open:** the transfer was placed, but the line was busy, so no live handoff is confirmed. In one Hindi call the agent rebooked before a clear "yes". The prompt was changed, and a Hindi rebooking has not been retested.
+**Still open:** when a passenger needs a person, Kabir now says a team member will connect soon and ends the call. This replaced a live transfer and is untested, and nothing notifies a human team yet. In one Hindi call the agent rebooked before a clear "yes". The prompt was changed, and a Hindi rebooking has not been retested.
 
 ## Business case (estimates)
 
@@ -37,7 +37,7 @@ At 21,000 calls a month, a call costs about ₹20 with the agent against ₹30 w
 | Risk | Guardrail |
 |---|---|
 | Acts without a real "yes" | Told to repeat the flight, ask yes or no, and wait. "Maybe" gets the question again |
-| Tells a stranger about a booking | Shares nothing until PNR and last name match. Two misses go to a person |
+| Tells a stranger about a booking | Shares nothing until PNR and last name match. After two misses, it says a team member will connect soon and ends the call |
 | A tool fails, or the agent invents something | Told to take facts only from the API, admit a failure and offer a person. The tool failure test was not run |
 
 ## Pilot
